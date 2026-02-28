@@ -26,7 +26,7 @@ local function LuaNameplatesUI()
 
             local canvasSize = ImVec2(500, 50)
             local buffCount = mq.TLO.Target.CachedBuffCount()
-            local assumedHeadOffset = ImVec2(0, 35 + (buffCount / 10 * 40)) -- TODO: come up with better ways like using bones.
+            local assumedHeadOffset = ImVec2(0, 35 + (math.ceil(buffCount / 10) * (Ui.Settings.IconSize + Ui.Settings.Padding.y))) -- TODO: come up with better ways like using bones.
 
             local curPos = targetNameplatePos - canvasSize / 2 - assumedHeadOffset
 

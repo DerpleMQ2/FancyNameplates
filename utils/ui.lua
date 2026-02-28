@@ -34,6 +34,8 @@ function Ui.GetCursorPos()
 end
 
 function Ui.MoveCursor(pos)
+    pos = pos + Ui.Settings.Padding
+
     Ui.Settings.LastCursorLinePos.x = Ui.Settings.CursorPos.x + pos.x
     Ui.Settings.LastCursorLinePos.y = Ui.Settings.CursorPos.y
 

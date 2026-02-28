@@ -1,14 +1,16 @@
-local Globals = require('utils.globals')
-local Math    = require('utils.math')
-local Tables  = require('utils.tables')
-local ImAnim  = require('ImAnim')
+local mq            = require('mq')
+local Globals       = require('utils.globals')
+local Math          = require('utils.math')
+local ImAnim        = require('ImAnim')
+local animSpellGems = mq.FindTextureAnimation('A_SpellGems')
 
-Ui            = {}
+Ui                  = {}
 
-Ui.Settings   = {
+Ui.Settings         = {
     Padding               = ImVec2(8, 4),
     CursorPos             = ImVec2(0, 0),
     LastCursorLinePos     = ImVec2(0, 0),
+    IconSize              = 40,
     LineStartXPos         = 0,
     BarRounding           = 6.0,
     BarBorderThickness    = 2.5,
@@ -331,6 +333,36 @@ function Ui.RenderNamePlateRect(size, color, rounding, thickness, filled)
     end
 
     Ui.MoveCursor(size)
+end
+
+--- Draws an inspectable spell icon.
+---
+--- @param iconID number The ID of the icon to be drawn.
+--- @param spell MQSpell The spell data to be used for the icon.
+function Ui.DrawInspectableSpellIcon(iconID, spell)
+    local cursor = Ui.GetCursorPos()
+    local draw_list = ImGui.GetForegroundDrawList()
+
+    local max = cursor + ImVec2(Ui.Settings.IconSize, Ui.Settings.IconSize)
+
+
+    animSpellGems:SetTextureCell(iconID or 0)
+
+    local mouse = ImGui.GetIO().MousePos
+    local hovered =
+        mouse.x >= cursor.x and mouse.x <= max.x and
+        mouse.y >= cursor.y and mouse.y <= max.y
+
+    local clicked = hovered and ImGui.IsMouseClicked(0)
+
+    draw_list:AddTextureAnimation(animSpellGems, cursor, ImVec2(Ui.Settings.IconSize, Ui.Settings.IconSize))
+
+    if clicked then
+        spell:Inspect()
+    end
+
+
+    Ui.MoveCursor(ImVec2(Ui.Settings.IconSize, Ui.Settings.IconSize))
 end
 
 return Ui

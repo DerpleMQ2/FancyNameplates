@@ -25,7 +25,8 @@ local function LuaNameplatesUI()
             local targetPctHPs = string.format("%d%%", mq.TLO.Target.PctHPs() or 0)
 
             local canvasSize = ImVec2(500, 50)
-            local assumedHeadOffset = ImVec2(0, 35) -- TODO: come up with better ways like using bones.
+            local buffCount = mq.TLO.Target.CachedBuffCount()
+            local assumedHeadOffset = ImVec2(0, 35 + (buffCount / 10 * 40)) -- TODO: come up with better ways like using bones.
 
             local curPos = targetNameplatePos - canvasSize / 2 - assumedHeadOffset
 
@@ -36,6 +37,16 @@ local function LuaNameplatesUI()
 
             -- move down by padding amount so we can start rending objects
             Ui.SetCursorPos(curPos + Ui.Settings.Padding)
+
+
+            for i = 1, buffCount do
+                local buff = mq.TLO.Target.Buff(i)
+
+                if buff() and buff.ID() > 0 then
+                    Ui.DrawInspectableSpellIcon(buff.SpellIcon(), buff)
+                    if i < buffCount and i % 10 ~= 0 then Ui.SameLine() end
+                end
+            end
 
             local textColor = IM_COL32(255, 255, 255, 255)
             local r, g, b, a = Ui.GetConColorBySpawn(mq.TLO.Target)
